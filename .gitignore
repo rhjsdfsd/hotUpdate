@@ -1,0 +1,18 @@
+# Build outputs
+/dist/
+*.exe
+
+# Runtime state and uploaded files
+/update-data/
+/preview-data/
+
+# Local change and verification artifacts
+/.change-artifacts/
+
+# Temporary files and editor metadata
+*.log
+*.tmp
+*.old
+.DS_Store
+.idea/
+.vscode/
