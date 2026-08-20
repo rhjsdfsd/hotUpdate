@@ -148,6 +148,30 @@ hot-updater.exe -mode client `
   -output "update.bin"
 ```
 
+## 3. 懒人精灵 Lua 更新模块
+
+仓库提供 [`examples/懒人精灵/更新模块.lua`](examples/懒人精灵/更新模块.lua)。它会在脚本启动时检查版本，下载并校验 `.lrj` 更新包，安装成功后重启脚本；检查或安装失败时会记录日志并继续执行当前脚本。
+
+公开文件不包含任何默认服务器。加载模块前配置 `_G.LR_UPDATE_CONFIG`：
+
+```lua
+_G.LR_UPDATE_CONFIG = {
+    serverBase = "https://你的更新服务器",
+    appID = "你的软件标识",
+    localVersionName = "1.0",
+    timeoutSeconds = 8
+}
+
+local loaded, loadError = pcall(require, "更新模块")
+if loaded and type(checkScriptUpdate) == "function" then
+    pcall(checkScriptUpdate)
+else
+    print("更新模块加载失败：" .. tostring(loadError))
+end
+```
+
+`serverBase` 不要包含末尾 `/`。版本接口使用 `GET /api/version/{软件标识}`；更新包必须是 `.lrj` 文件。未配置服务器或更新失败不会阻止原脚本继续运行。
+
 ## 常用参数
 
 ```text
