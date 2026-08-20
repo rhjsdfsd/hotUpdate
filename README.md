@@ -7,6 +7,10 @@
 
 只使用 Go 标准库，支持 Windows 和 Linux。客户端只下载文件，不会自动执行。
 
+## 管理后台预览
+
+![软件管理页面](docs/admin-software-management.png)
+
 ## 1. 启动管理端
 
 ```powershell
